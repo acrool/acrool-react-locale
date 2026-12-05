@@ -1,5 +1,6 @@
 import React, {ReactNode, useEffect, useState} from 'react';
 
+import {getPersistLocale, setPersistLocale} from '../storage';
 import {TLocale, TLocaleDictionaries, TOnChangeLocale, TRenderLoading} from '../types';
 import OriginLocaleProvider from './OriginLocaleProvider';
 
@@ -32,12 +33,12 @@ const LocaleProvider = ({
     ignoreMissingLocaleMessage,
     onChangeLocale,
 }: IProps) => {
-    const initLocale = (window.localStorage.getItem(persistKey) || defaultLocale) as TLocale;
-    const [locale, setLocale] = useState<TLocale>(initLocale);
+    // 只在初次渲染讀取一次；localStorage 無法使用時退回預設語系
+    const [locale, setLocale] = useState<TLocale>(() => getPersistLocale(persistKey) || defaultLocale);
 
     useEffect(() => {
         // 同步語系到瀏覽器中
-        window.localStorage.setItem(persistKey, locale);
+        setPersistLocale(persistKey, locale);
 
         if(onChangeLocale){
             onChangeLocale(locale);
