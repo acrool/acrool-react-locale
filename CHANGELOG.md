@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [5.0.1](https://github.com/acrool/acrool-react-locale/compare/v5.0.0...v5.0.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* localStorage 無法使用時不中斷 Provider ([9698aea](https://github.com/acrool/acrool-react-locale/commit/9698aea784daa391ad129e661cddc27b0dc10306))
+
 ## [5.0.0](https://github.com/acrool/acrool-react-locale/compare/v4.2.0-alpha.1...v5.0.0) (2026-11-26)
 
 
