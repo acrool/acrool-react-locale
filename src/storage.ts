@@ -2,18 +2,12 @@ import {TLocale} from './types';
 
 
 /**
- * 取得 localStorage；無法使用時回傳 null
- * 存取 `window.localStorage` 本身就可能丟例外（隱私模式、停用 cookie / 網站資料、sandbox iframe 會丟 SecurityError），
- * SSR 環境則沒有 window
+ * 取得 localStorage；SSR 環境沒有 window 時回傳 null
+ * 注意：存取 `window.localStorage` 本身就可能丟例外（隱私模式、停用 cookie / 網站資料、sandbox iframe 會丟 SecurityError），
+ * 一律交由呼叫端的 try/catch 處理，只能在 try 區塊內呼叫
  */
-const getStorage = (): Storage | null => {
-    try {
-        if (typeof window === 'undefined') return null;
-        return window.localStorage ?? null;
-    } catch {
-        return null;
-    }
-};
+const getStorage = (): Storage | null =>
+    typeof window === 'undefined' ? null : window.localStorage;
 
 
 /**
