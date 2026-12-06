@@ -282,43 +282,38 @@ translateI18n('page.promotion.title', {def: 'promotions', params: {country: 'tai
 
 ## Option
 
-if you use redux(global state) link locale, your can create custom Provider in your project
+### Controlled locale (redux, router, iframe)
+
+If the locale comes from your own state (redux, the URL ...), use `ControlledLocaleProvider`.
+It never reads or writes `localStorage` / `window`, so it is safe in iframes, private mode and SSR.
+
+- `locale` is controlled: change the prop to switch the locale. `useLocale().setLocale()` only calls `onChangeLocale`.
+- `localeDictionaries` can be sync objects or async loaders (`TLocaleDictionariesOrAsync`).
+- Without `renderLoading`, children render immediately; before the first dictionary is loaded `t()` returns `def` or the key
+  (no `MISSING_TRANSLATION` is logged). With `renderLoading`, it is rendered until the first dictionary is loaded.
+- While switching, the previous messages are kept until the new ones are loaded; stale loads are ignored.
+- A failed load keeps the current messages and logs a warning, it never throws.
+- `localeDictionaries` is read again only when `locale` changes.
 
 ```tsx
-import React, {Children} from 'react';
-import {OriginLocaleProvider} from '@acrool/react-locale';
+import {ControlledLocaleProvider} from '@acrool/react-locale';
 import {useDispatch, useSelector} from 'react-redux';
-import {localeDictionaries, DEFAULT_LOCALE, ELocales} from './config/locale';
-
-// Stores
+import {localeDictionaries, DEFAULT_LOCALE} from './config/locale';
 import {selector, actions} from './store/main/language';
 
-interface IProps {
-    children: JSX.Element
-}
-
-const ReactLocaleProvider = ({
-    children
-}: IProps) => {
+const ReactLocaleProvider = ({children}: {children: ReactNode}) => {
     const dispatch = useDispatch();
     const locale = useSelector(selector.selectLanguage);
 
-    const handleChangeLocale = (locale: ELocales) => {
-        dispatch(actions.setLocale({locale}));
-    };
-
-    return <OriginLocaleProvider
+    return <ControlledLocaleProvider
         localeDictionaries={localeDictionaries}
         defaultLocale={DEFAULT_LOCALE}
         locale={locale}
-        setLocale={(locale: string ) => handleChangeLocale(locale as ELocales)}
-        ignoreMissingLocaleMessage={false}
+        onChangeLocale={newLocale => dispatch(actions.setLocale({locale: newLocale}))}
     >
-        {Children.only(children)}
-    </OriginLocaleProvider>;
+        {children}
+    </ControlledLocaleProvider>;
 };
-
-export default ReactLocaleProvider;
 ```
 
 ## Storybook use (Not async load locale dictionaries)
