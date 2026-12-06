@@ -1,6 +1,6 @@
 {
   "name": "@acrool/react-locale",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Internationalize Elegant intl library based for Reactjs",
   "keywords": [
     "react",
@@ -9,7 +9,6 @@
     "i18n",
     "locale"
   ],
-  "private": false,
   "license": "MIT",
   "repository": {
     "type": "git",
