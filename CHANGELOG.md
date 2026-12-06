@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.0.0](https://github.com/acrool/acrool-react-locale/compare/v5.0.1...v6.0.0) (2026-12-06)
+
+
+### Features
+
+* 新增 ControlledLocaleProvider，語系由外部決定、不碰 localStorage ([9c0640b](https://github.com/acrool/acrool-react-locale/commit/9c0640b567fd6526c79ebc00c2e23028e8cf9ea0))
+
 ### [5.0.1](https://github.com/acrool/acrool-react-locale/compare/v5.0.0...v5.0.1) (2026-12-06)
 
 
